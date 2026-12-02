@@ -83,7 +83,7 @@ def limpiar():
     rb_masculino.setChecked(False)
     rb_femenino.setChecked(False)
     chebx_terminos.setChecked(False)
-    QMessageBox.warning(ventana, "Limpiar", "Formulario limpiado")
+    QMessageBox.warning(ventana, "Limpiar:", "Formulario limpiado")
 
 
 btn_guardar.clicked.connect(guardar_socio)
