@@ -85,7 +85,6 @@ def limpiar():
     chebx_terminos.setChecked(False)
     QMessageBox.warning(ventana, "Limpiar:", "Formulario limpiado")
 
-
 btn_guardar.clicked.connect(guardar_socio)
 btn_limpiar.clicked.connect(limpiar)
 
