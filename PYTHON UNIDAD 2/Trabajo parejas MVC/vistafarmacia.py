@@ -1,80 +1,99 @@
-class Vista_Farmacia:
-    def menu(self):
-        print("=== FARMACIA DEL BARRIO ===\n")
-        print("1. Registrar medicamento")
-        print("2. Mostrar medicamentos")
-        print("3. Dispensar")
-        print("4. Buscar por nombre")
-        print("5. Anular dispensación")
-        print("6. Mostrar dispensaciones")
-        print("7. Reporte general")
-        print("8. Salir ")
+import os
+from PyQt6 import uic
+from PyQt6.QtWidgets import QMainWindow, QMessageBox, QTableWidgetItem
 
-        eleccion = input("elija una opcion del (1 al 8): ")
-        return eleccion
+
+class Vista_Farmacia(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vista.ui")
+        uic.loadUi(ruta, self)
 
     def solicitar_medicamento(self, validar_nombre, validar_precio, validar_unidades):
-        nombre = input("Nombre del medicamento: ")
+        nombre = self.txt_nombre.text().strip()
         error = validar_nombre(nombre)
         if error:
-            self.mostrar_mensaje(error)
+            self.error(error)
             return None
 
-        precio = float(input("Precio: "))
+        try:
+            precio = float(self.txt_precio.text())
+        except ValueError:
+            self.error("El precio debe ser un número")
+            return None
         error = validar_precio(precio)
         if error:
-            self.mostrar_mensaje(error)
+            self.error(error)
             return None
 
-        unidades = int(input("Unidades: "))
+        try:
+            unidades = int(self.txt_cantidad.text())
+        except ValueError:
+            self.error("La cantidad debe ser un número entero")
+            return None
         error = validar_unidades(unidades)
         if error:
-            self.mostrar_mensaje(error)
+            self.error(error)
             return None
 
-        controlado = input("Controlado (si/no): ")
+        controlado = "si" if self.rb_si.isChecked() else "no"
         return nombre, precio, unidades, controlado
 
     def solicitar_dispensacion(self):
-        codigo = int(input("Código del medicamento: "))
-        cantidad = int(input("Cantidad a dispensar: "))
+        try:
+            codigo = int(self.txt_codigo.text())
+            cantidad = int(self.txt_cantidad_Dispensar.text())
+        except ValueError:
+            self.error("Código y cantidad deben ser números enteros")
+            return None
         return codigo, cantidad
 
     def solicitar_nombre(self):
-        return input("Nombre a buscar: ")
+        return self.txt_nombre.text().strip()
 
     def solicitar_numero_dispensacion(self):
-        numero = int(input("Número de dispensación a anular: "))
-        return numero
+        fila = self.tbl_dispensar.currentRow()
+        if fila < 0:
+            self.error("Seleccione una dispensación en la tabla")
+            return None
+        return int(self.tbl_dispensar.item(fila, 0).text())
+
+    def llenar_tabla(self, tabla, filas):
+        tabla.setRowCount(len(filas))
+        for i, fila in enumerate(filas):
+            for j, valor in enumerate(fila):
+                tabla.setItem(i, j, QTableWidgetItem(str(valor)))
 
     def mostrar_medicamentos(self, medicamentos):
-        print("--- LISTA DE MEDICAMENTOS ---\n")
-        for med in medicamentos:
-            print(med)
+        filas = [(m.codigo, m.nombre, f"{m.precio:.2f}", m.unidades, m.controlado)
+                 for m in medicamentos]
+        self.llenar_tabla(self.tbl_medicamentos, filas)
 
     def mostrar_dispensaciones(self, dispensaciones):
-        print("--- LISTA DE DISPENSACIONES ---\n")
-        for disp in dispensaciones:
-            print(disp)
+        filas = [(d.numero, d.codigo, d.cantidad, f"{d.total:.2f}", d.fecha, d.estado)
+                 for d in dispensaciones]
+        self.llenar_tabla(self.tbl_dispensar, filas)
 
     def mostrar_reporte(self, reporte):
         medicamentos, unidades, valor, activas, anuladas, recaudado = reporte
-        print("--- REPORTE GENERAL ---\n")
-        print(f"Medicamentos registrados: {medicamentos}")
-        print(f"Unidades en inventario: {unidades}")
-        print(f"Valor del inventario: ${valor:.2f}")
-        print(f"Dispensaciones activas: {activas}")
-        print(f"Dispensaciones anuladas: {anuladas}")
-        print(f"Total recaudado (solo activas): ${recaudado:.2f}")
+        QMessageBox.information(self, "Reporte general",
+            f"Medicamentos registrados: {medicamentos}\n"
+            f"Unidades en inventario: {unidades}\n"
+            f"Valor del inventario: ${valor:.2f}\n"
+            f"Dispensaciones activas: {activas}\n"
+            f"Dispensaciones anuladas: {anuladas}\n"
+            f"Total recaudado (solo activas): ${recaudado:.2f}")
 
     def mostrar_mensaje(self, mensaje):
-        print(mensaje)
+        QMessageBox.information(self, "Farmacia", str(mensaje))
 
     def error(self, mensaje):
-        print("Error:", mensaje)
-
-    def mostrar_salir(self):
-        print("chao")
+        QMessageBox.warning(self, "Error", str(mensaje))
 
     def mostrar_invalido(self):
-        print("dato invalido")
+        self.error("Dato inválido")
+
+    def limpiar(self):
+        for campo in (self.txt_nombre, self.txt_precio, self.txt_cantidad,
+                      self.txt_codigo, self.txt_cantidad_Dispensar):
+            campo.clear()
