@@ -4,68 +4,74 @@ class Controlador_farmacia:
         self.vista = vista
 
     def ejecutar(self):
-        while True:
-            opcion = self.vista.menu()
-            if opcion == "1":
-                try:
-                    datos = self.vista.solicitar_medicamento(
-                        self.modelo.validar_nombre,
-                        self.modelo.validar_precio,
-                        self.modelo.validar_unidades,
-                    )
-                    if datos:
-                        nombre, precio, unidades, controlado = datos
-                        mensaje = self.modelo.registrar_medicamento(nombre, precio, unidades, controlado)
-                        self.vista.mostrar_mensaje(mensaje)
-                except ValueError:
-                    self.vista.error("Datos ingresados incorrectamente")
+        v = self.vista
+        v.btn_agregar.clicked.connect(self.registrar_medicamento)
+        v.btn_dispensar.clicked.connect(self.dispensar)
+        v.btn_buscar.clicked.connect(self.buscar_por_nombre)
+        v.btn_anular.clicked.connect(self.anular_dispensacion)
+        v.btn_reporte.clicked.connect(self.reporte_general)
+        v.btn_limpiar.clicked.connect(v.limpiar)
 
-            elif opcion == "2":
-                lista = self.modelo.mostrar_lista()
-                if lista is None:
-                    self.vista.mostrar_mensaje("lista vacia")
-                else:
-                    self.vista.mostrar_medicamentos(lista)
+        self.mostrar_medicamentos()
+        self.mostrar_dispensaciones()
 
-            elif opcion == "3":
-                try:
-                    codigo, cantidad = self.vista.solicitar_dispensacion()
-                    mensaje = self.modelo.dispensar(codigo, cantidad)
-                    self.vista.mostrar_mensaje(mensaje)
-                except ValueError:
-                    self.vista.error("Datos ingresados incorrectamente")
+    def registrar_medicamento(self):
+        try:
+            datos = self.vista.solicitar_medicamento(
+                self.modelo.validar_nombre,
+                self.modelo.validar_precio,
+                self.modelo.validar_unidades,
+            )
+            if datos:
+                nombre, precio, unidades, controlado = datos
+                mensaje = self.modelo.registrar_medicamento(nombre, precio, unidades, controlado)
+                self.vista.mostrar_mensaje(mensaje)
+                self.mostrar_medicamentos()
+        except ValueError:
+            self.vista.error("Datos ingresados incorrectamente")
 
-            elif opcion == "4":
-                nombre = self.vista.solicitar_nombre()
-                resultado = self.modelo.buscar_por_nombre(nombre)
-                if resultado is None:
-                    self.vista.mostrar_mensaje("no se encontraron medicamentos")
-                else:
-                    self.vista.mostrar_medicamentos(resultado)
+    def mostrar_medicamentos(self):
+        lista = self.modelo.mostrar_lista()
+        self.vista.mostrar_medicamentos(lista or [])
 
-            elif opcion == "5":
-                try:
-                    numero = self.vista.solicitar_numero_dispensacion()
-                    mensaje = self.modelo.anular_dispensacion(numero)
-                    self.vista.mostrar_mensaje(mensaje)
-                except ValueError:
-                    self.vista.error("Datos ingresados incorrectamente")
+    def dispensar(self):
+        try:
+            datos = self.vista.solicitar_dispensacion()
+            if datos:
+                codigo, cantidad = datos
+                mensaje = self.modelo.dispensar(codigo, cantidad)
+                self.vista.mostrar_mensaje(mensaje)
+                self.mostrar_medicamentos()
+                self.mostrar_dispensaciones()
+        except ValueError:
+            self.vista.error("Datos ingresados incorrectamente")
 
-            elif opcion == "6":
-                lista = self.modelo.mostrar_dispensaciones()
-                if lista is None:
-                    self.vista.mostrar_mensaje("no hay dispensaciones")
-                else:
-                    self.vista.mostrar_dispensaciones(lista)
+    def buscar_por_nombre(self):
+        nombre = self.vista.solicitar_nombre()
+        if not nombre:
+            self.mostrar_medicamentos()
+            return
+        resultado = self.modelo.buscar_por_nombre(nombre)
+        if resultado is None:
+            self.vista.mostrar_mensaje("No se encontraron medicamentos")
+        else:
+            self.vista.mostrar_medicamentos(resultado)
 
-            elif opcion == "7":
-                reporte = self.modelo.reporte_general()
-                self.vista.mostrar_reporte(reporte)
+    def anular_dispensacion(self):
+        try:
+            numero = self.vista.solicitar_numero_dispensacion()
+            if numero is not None:
+                mensaje = self.modelo.anular_dispensacion(numero)
+                self.vista.mostrar_mensaje(mensaje)
+                self.mostrar_medicamentos()
+                self.mostrar_dispensaciones()
+        except ValueError:
+            self.vista.error("Datos ingresados incorrectamente")
 
-            elif opcion == "8":
-                self.modelo.guardar()
-                self.vista.mostrar_salir()
-                break
+    def mostrar_dispensaciones(self):
+        lista = self.modelo.mostrar_dispensaciones()
+        self.vista.mostrar_dispensaciones(lista or [])
 
-            else:
-                self.vista.mostrar_invalido()
+    def reporte_general(self):
+        reporte = self.modelo.reporte_general()
+        self.vista.mostrar_reporte(reporte)
