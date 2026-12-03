@@ -57,14 +57,14 @@
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
-       <widget class="QRadioButton" name="radioButton">
+       <widget class="QRadioButton" name="rb_si">
         <property name="text">
          <string>SI</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QRadioButton" name="radioButton_2">
+       <widget class="QRadioButton" name="rb_no">
         <property name="text">
          <string>NO</string>
         </property>
@@ -72,7 +72,7 @@
       </item>
      </layout>
     </widget>
-    <widget class="QTableWidget" name="tableWidget">
+    <widget class="QTableWidget" name="tbl_medicamentos">
      <property name="geometry">
       <rect>
        <x>40</x>
@@ -146,13 +146,13 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="lineEdit"/>
+       <widget class="QLineEdit" name="txt_nombre"/>
       </item>
       <item row="1" column="1">
-       <widget class="QLineEdit" name="lineEdit_3"/>
+       <widget class="QLineEdit" name="txt_precio"/>
       </item>
       <item row="2" column="1">
-       <widget class="QLineEdit" name="lineEdit_4"/>
+       <widget class="QLineEdit" name="txt_cantidad"/>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_4">
@@ -209,10 +209,10 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="lineEdit_2"/>
+       <widget class="QLineEdit" name="txt_codigo"/>
       </item>
       <item row="1" column="1">
-       <widget class="QLineEdit" name="lineEdit_5"/>
+       <widget class="QLineEdit" name="txt_cantidad_Dispensar"/>
       </item>
      </layout>
     </widget>
@@ -236,7 +236,7 @@
       <string>DISPENSAR</string>
      </property>
     </widget>
-    <widget class="QTableWidget" name="tableWidget_2">
+    <widget class="QTableWidget" name="tbl_dispensar">
      <property name="geometry">
       <rect>
        <x>240</x>
@@ -296,7 +296,7 @@
       <string>Agregar Medicamentos</string>
      </property>
     </widget>
-    <widget class="QPushButton" name="pushButton">
+    <widget class="QPushButton" name="btn_buscar">
      <property name="geometry">
       <rect>
        <x>570</x>
@@ -319,7 +319,7 @@
       <string>Buscar </string>
      </property>
     </widget>
-    <widget class="QPushButton" name="pushButton_2">
+    <widget class="QPushButton" name="btn_anular">
      <property name="geometry">
       <rect>
        <x>390</x>
@@ -375,7 +375,7 @@
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap>../../../Recursos/images.jpg</pixmap>
+      <pixmap>Recursos/images.jpg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -393,7 +393,7 @@
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_3">
      <item>
-      <widget class="QPushButton" name="pushButton_3">
+      <widget class="QPushButton" name="btn_limpiar">
        <property name="font">
         <font>
          <family>Segoe UI Black</family>
@@ -410,7 +410,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="pushButton_4">
+      <widget class="QPushButton" name="btn_reporte">
        <property name="font">
         <font>
          <family>Segoe UI Black</family>
