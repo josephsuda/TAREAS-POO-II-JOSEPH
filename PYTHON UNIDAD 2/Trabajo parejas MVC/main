@@ -1,8 +1,0 @@
-from modelofarmacia import Farmacia
-from controladorfarmacia import Controlador_farmacia
-from vistafarmacia import Vista_Farmacia
-
-modelo = Farmacia()
-vista = Vista_Farmacia()
-controlador = Controlador_farmacia(modelo, vista)
-controlador.ejecutar()
