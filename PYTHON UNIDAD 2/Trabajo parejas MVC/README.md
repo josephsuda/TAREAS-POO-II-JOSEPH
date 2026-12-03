@@ -4,8 +4,8 @@ Proyecto de escritorio en Python con PyQt6 para llevar el inventario y las dispe
 
 ## ¿Qué hizo cada uno?
 
-* **David Ortega:** Diseño de la interfaz en Qt Designer (`vista.ui`), carga de la vista (`vistafarmacia.py`), pruebas de validación y documentación.
-* **Joseph Minchala:** Lógica del negocio y manejo de archivos (`modelofarmacia.py`), conexión de eventos en el controlador (`controladorfarmacia.py`) y pruebas generales.
+* **David Ortega:** main.py - farmaciavista.py - readme.md - controladorfarmacia.py - capturas
+* **Joseph Minchala:** Dispensaciones.txt - medicamentos.txt - modelofarmacia.py - Recursos y pycache
 
 ## Requisitos y ejecución
 
@@ -56,13 +56,13 @@ Trabajo parejas MVC/
 ## Capturas de pruebas
 
 **1. Registro y validaciones**
-![Registro](capturas/registro.png)
+![Registro](capturas/agregar_medicamento.png)
 
 **2. Dispensación de medicamentos**
-![Dispensacion](capturas/dispensacion.png)
+![Dispensacion](capturas/dispension.png)
 
 **3. Anulación de dispensación**
 ![Anulacion](capturas/anulacion.png)
 
 **4. Reporte general**
-![Reporte](capturas/reporte.png)
+![Reporte](capturas/reporte_general.png)
